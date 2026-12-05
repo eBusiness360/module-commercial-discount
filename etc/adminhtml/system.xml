@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ * @package   Maxcode_CommercialDiscount
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="maxcode" translate="label" sortOrder="900">
+            <label>Maxcode</label>
+        </tab>
+        <section id="maxcode_commercial_discount" translate="label" sortOrder="81" showInDefault="1" showInWebsite="0" showInStore="0">
+            <class>separator-top</class>
+            <label>Commercial Discount</label>
+            <tab>maxcode</tab>
+            <resource>Maxcode_CommercialDiscount::config</resource>
+            <group id="general" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Commercial discount</label>
+                <comment><![CDATA[Adds to New Order, Edit Order and the quote screens a "Commercial discount" block next to the discount code: a percentage or an amount, given by the merchant, with no code the customer could see or reuse. It is added to the native discount: it is spread over the items whose "Apply" box is ticked in the Discount column, the VAT is calculated on the discounted prices, and invoices, credit memos, PDF, e-mails and exports show it like a discount code. Reserved to the roles that have the resource Sales > Operations > Orders > Actions > Create > Commercial discount.]]></comment>
+                <attribute type="expanded">1</attribute>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="label" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Default label</label>
+                    <comment>Shown in brackets after "Discount" in the totals, the invoice and the e-mails; can be changed on each order. Empty: "Commercial discount".</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="max_percent" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Maximum discount (%)</label>
+                    <comment>Percentage of the discountable items that a commercial discount can never exceed, an amount included. Empty: no limit.</comment>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

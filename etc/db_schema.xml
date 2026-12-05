@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ * @package   Maxcode_CommercialDiscount
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote" resource="checkout">
+        <column xsi:type="varchar" name="maxcode_discount_type" nullable="true" length="16" comment="Maxcode commercial discount type (percent or fixed)"/>
+        <column xsi:type="decimal" name="maxcode_discount_value" scale="4" precision="20" unsigned="false" nullable="true" comment="Maxcode commercial discount value"/>
+        <column xsi:type="varchar" name="maxcode_discount_label" nullable="true" length="255" comment="Maxcode commercial discount label"/>
+    </table>
+    <table name="sales_order" resource="sales">
+        <column xsi:type="varchar" name="maxcode_discount_type" nullable="true" length="16" comment="Maxcode commercial discount type (percent or fixed)"/>
+        <column xsi:type="decimal" name="maxcode_discount_value" scale="4" precision="20" unsigned="false" nullable="true" comment="Maxcode commercial discount value"/>
+        <column xsi:type="varchar" name="maxcode_discount_label" nullable="true" length="255" comment="Maxcode commercial discount label"/>
+    </table>
+</schema>

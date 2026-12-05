@@ -1,0 +1,59 @@
+<?php
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ * @package   Maxcode_CommercialDiscount
+ */
+/** @var \Maxcode\CommercialDiscount\Block\Adminhtml\Order\Create\CommercialDiscount $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$type = $block->getType();
+$summary = $block->getAppliedSummary();
+$error = $block->getError();
+$max = $block->getMaxPercent();
+?>
+<div class="maxcode-cd" data-maxcode-cd>
+    <div class="maxcode-cd__fields">
+        <div class="maxcode-cd__field">
+            <label for="maxcode-cd-value"><?= $escaper->escapeHtml(__('Commercial discount')) ?></label>
+            <div class="maxcode-cd__value">
+                <input id="maxcode-cd-value" type="text" inputmode="decimal" autocomplete="off"
+                       class="admin__control-text" data-cd="value"
+                       value="<?= $escaper->escapeHtmlAttr($block->getValue()) ?>" placeholder="0"/>
+                <select id="maxcode-cd-type" class="admin__control-select" data-cd="type"
+                        aria-label="<?= $escaper->escapeHtmlAttr(__('Discount type')) ?>">
+                    <option value="percent"<?= $type === 'percent' ? ' selected' : '' ?>>%</option>
+                    <option value="fixed"<?= $type === 'fixed' ? ' selected' : '' ?>><?= $escaper->escapeHtml($block->getAmountUnit()) ?></option>
+                </select>
+            </div>
+        </div>
+        <div class="maxcode-cd__field maxcode-cd__field--label">
+            <label for="maxcode-cd-label"><?= $escaper->escapeHtml(__('Label on the invoice')) ?></label>
+            <input id="maxcode-cd-label" type="text" maxlength="100" autocomplete="off"
+                   class="admin__control-text" data-cd="label"
+                   value="<?= $escaper->escapeHtmlAttr($block->getLabel()) ?>"
+                   placeholder="<?= $escaper->escapeHtmlAttr($block->getDefaultLabel()) ?>"/>
+        </div>
+    </div>
+    <?php if ($error): ?>
+        <p class="maxcode-cd__error" role="alert"><?= $escaper->escapeHtml($error) ?></p>
+    <?php endif; ?>
+    <?php if ($summary !== null): ?>
+        <div class="maxcode-cd__applied">
+            <p><?= $escaper->escapeHtml(__('Commercial discount applied:')) ?> <strong><?= $escaper->escapeHtml($summary) ?></strong>
+                <?php if ($block->isCapped()): ?>
+                    <span class="maxcode-cd__note"><?= $escaper->escapeHtml(__('limited to %1 %', $max)) ?></span>
+                <?php endif; ?>
+            </p>
+            <button type="button" class="action-secondary" data-cd="remove"><?= $escaper->escapeHtml(__('Remove the discount')) ?></button>
+        </div>
+    <?php else: ?>
+        <p class="maxcode-cd__hint"><?= $escaper->escapeHtml(__('Spread over the items whose "Apply" box is ticked in the Discount column; applied with "Update Items and Quantities".')) ?></p>
+    <?php endif; ?>
+</div>
+<?php
+// Script en ligne, pas x-magento-init : ce bloc arrive souvent en AJAX (après le choix du magasin), et l'écran de
+// création n'exécute alors que les scripts en ligne.
+$cdScript = 'require(["Maxcode_CommercialDiscount/js/commercial-discount"], function (init) { init(); });';
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $cdScript, false) ?>

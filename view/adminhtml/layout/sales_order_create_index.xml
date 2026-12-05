@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ * @package   Maxcode_CommercialDiscount
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Maxcode_CommercialDiscount::css/commercial-discount.css"/>
+    </head>
+    <body>
+        <referenceBlock name="items_grid">
+            <block class="Maxcode\CommercialDiscount\Block\Adminhtml\Order\Create\CommercialDiscount" name="maxcode_commercial_discount" after="coupons"/>
+        </referenceBlock>
+    </body>
+</page>

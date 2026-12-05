@@ -1,0 +1,80 @@
+/* Remise commerciale : sous la grille des articles, à côté du bon de réduction */
+#order-items .order-coupons:has(.maxcode-cd) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 32px;
+}
+.maxcode-cd {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+.maxcode-cd__fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+}
+.maxcode-cd__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+#order-items .maxcode-cd label {
+    display: block;
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    font-weight: 600;
+}
+.maxcode-cd__value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.maxcode-cd input.admin__control-text,
+.maxcode-cd select.admin__control-select {
+    height: 40px;
+    margin: 0;
+    border-radius: 10px;
+}
+.maxcode-cd [data-cd=value] {
+    width: 96px;
+}
+.maxcode-cd select.admin__control-select {
+    width: auto;
+    min-width: 72px;
+}
+.maxcode-cd__field--label input {
+    width: 220px;
+}
+.maxcode-cd__applied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+.maxcode-cd__applied p {
+    margin: 0;
+    color: #1F6B1A;
+}
+.maxcode-cd__note {
+    margin-left: 6px;
+    color: #5b6270;
+    font-size: 12px;
+}
+.maxcode-cd__hint {
+    margin: 0;
+    max-width: 460px;
+    color: #5b6270;
+    font-size: 12px;
+}
+.maxcode-cd__error {
+    margin: 0;
+    color: #9a2a1f;
+    font-weight: 600;
+}
