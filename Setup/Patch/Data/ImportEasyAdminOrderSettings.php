@@ -13,8 +13,9 @@ use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 
 /**
- * Reprend les réglages de la remise commerciale de Maxcode_EasyAdminOrder (versions 0.2.x, où elle est née) quand
- * ils existent : activation, libellé par défaut, plafond. Sans ces réglages, rien n'est écrit.
+ * Reprend la remise commerciale de Maxcode_EasyAdminOrder (versions 0.2.x, où elle est née) quand elle existe :
+ * réglages (activation, libellé par défaut, plafond) et remises déjà saisies sur les paniers admin et les commandes
+ * (colonnes maxcode_eao_discount_*, conservées par EasyAdminOrder jusqu'à sa version suivante). Sinon rien.
  */
 class ImportEasyAdminOrderSettings implements DataPatchInterface
 {
@@ -45,7 +46,27 @@ class ImportEasyAdminOrderSettings implements DataPatchInterface
                 ], ['value']);
             }
         }
+        $this->copyColumns('quote');
+        $this->copyColumns('sales_order');
         return $this;
+    }
+
+    private function copyColumns(string $name): void
+    {
+        $connection = $this->setup->getConnection();
+        $table = $this->setup->getTable($name);
+        if (!$connection->tableColumnExists($table, 'maxcode_eao_discount_type')) {
+            return;
+        }
+        $connection->update(
+            $table,
+            [
+                'maxcode_discount_type' => new \Zend_Db_Expr('maxcode_eao_discount_type'),
+                'maxcode_discount_value' => new \Zend_Db_Expr('maxcode_eao_discount_value'),
+                'maxcode_discount_label' => new \Zend_Db_Expr('maxcode_eao_discount_label'),
+            ],
+            'maxcode_eao_discount_type IS NOT NULL AND maxcode_discount_type IS NULL'
+        );
     }
 
     public static function getDependencies(): array
