@@ -10,7 +10,7 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
     <system>
         <tab id="maxcode" translate="label" sortOrder="900">
-            <label>Maxcode</label>
+            <label>Maxcode by eBusiness360.fr</label>
         </tab>
         <section id="maxcode_commercial_discount" translate="label" sortOrder="81" showInDefault="1" showInWebsite="0" showInStore="0">
             <class>separator-top</class>
