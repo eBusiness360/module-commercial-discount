@@ -30,7 +30,8 @@ un montant, et un libellé facultatif.
 - Réservée aux rôles qui ont **Ventes › Commandes › Actions › Créer › Remise commerciale**, vérifié côté serveur. Un
   pourcentage maximal peut être réglé.
 
-Réglages : **Magasins › Configuration › Maxcode › Remise commerciale**.
+Réglages : **Magasins › Configuration › Maxcode by eBusiness360.fr › Remise commerciale**. Le module s'installe
+désactivé (« Activer » à Non) ; sur un site où une version précédente tournait déjà, la mise à jour le garde activé.
 
 ## Installation
 

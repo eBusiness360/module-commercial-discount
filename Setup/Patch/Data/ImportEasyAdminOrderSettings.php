@@ -71,7 +71,7 @@ class ImportEasyAdminOrderSettings implements DataPatchInterface
 
     public static function getDependencies(): array
     {
-        return [];
+        return [KeepModuleEnabledOnUpgrade::class];
     }
 
     public function getAliases(): array

@@ -2,6 +2,17 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.0] - 2026-12-10 — Désactivé à la première installation
+
+### Modifié
+- « Activer » (Magasins › Configuration › Maxcode by eBusiness360.fr › Remise commerciale) vaut Non à la première
+  installation : le module ne change rien au site tant qu'on ne l'a pas activé.
+
+### Mise à jour
+- Le data patch `KeepModuleEnabledOnUpgrade` l'enregistre à Oui sur les sites où le module tournait déjà. Une valeur
+  déjà enregistrée n'est jamais remplacée. La reprise des réglages d'EasyAdminOrder passe après lui et garde la
+  priorité.
+
 ## [1.0.1] - 2026-12-09 — Onglet Maxcode by eBusiness360.fr
 
 ### Modifié

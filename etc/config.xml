@@ -11,7 +11,7 @@
     <default>
         <maxcode_commercial_discount>
             <general>
-                <enabled>1</enabled>
+                <enabled>0</enabled>
                 <label></label>
                 <max_percent></max_percent>
             </general>
