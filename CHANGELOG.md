@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.1] - 2026-12-18 — Maxcode Core installé avec le module
+
+### Modifié
+- `maxcode/module-core` (^1.0.11) est requis par composer et `Maxcode_Core` figure dans la `sequence` du module : Maxcode Core est toujours installé avec lui. Aucun changement de code.
+
 ## [1.1.0] - 2026-12-10 — Désactivé à la première installation
 
 ### Modifié
