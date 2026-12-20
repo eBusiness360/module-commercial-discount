@@ -3,7 +3,7 @@
     "description": "EN: Magento 2 commercial discount for admin orders and quotes: a percentage or an amount given by the merchant, with no coupon code, spread over the items and shown as a native discount on invoices, credit memos, PDF and e-mails. FR : Remise commerciale Magento 2 pour les commandes et devis de l'admin : un pourcentage ou un montant accordé par le commerçant, sans code promo, réparti sur les articles et affiché comme une remise native sur les factures, avoirs, PDF et e-mails.",
     "type": "magento2-module",
     "license": "proprietary",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "keywords": ["magento2", "maxcode", "admin", "order", "quote", "discount", "commercial discount", "remise", "remise commerciale", "commande", "devis"],
     "require": {
         "php": "~8.2.0||~8.3.0||~8.4.0",

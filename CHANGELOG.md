@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.2] - 2026-12-20 — Module gratuit
+
+### Modifié
+- Le module devient gratuit : `LICENSE` est désormais le contrat de licence des modules Maxcode gratuits. Aucun changement de code.
+
 ## [1.1.1] - 2026-12-18 — Maxcode Core installé avec le module
 
 ### Modifié
