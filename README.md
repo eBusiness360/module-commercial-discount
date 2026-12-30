@@ -35,8 +35,20 @@ désactivé (« Activer » à Non) ; sur un site où une version précédente to
 
 ## Installation
 
-```
+```bash
+bin/magento maintenance:enable
 composer require "maxcode/module-commercial-discount:*"
-bin/magento module:enable Maxcode_CommercialDiscount
 bin/magento setup:upgrade
+bin/magento setup:di:compile
+bin/magento setup:static-content:deploy fr_FR en_US
+bin/magento cache:flush
+bin/magento maintenance:disable
 ```
+
+- **Update**: the same commands, with `composer update "maxcode/*"` instead of the `composer require` line.
+- Replace `fr_FR en_US` with the languages of your store and its admin.
+- Developer mode: skip `setup:di:compile` and `setup:static-content:deploy`.
+
+- **Mise à jour** : les mêmes commandes, avec `composer update "maxcode/*"` à la place de la ligne `composer require`.
+- Remplacez `fr_FR en_US` par les langues de votre boutique et de son administration.
+- Mode développeur : sautez `setup:di:compile` et `setup:static-content:deploy`.
