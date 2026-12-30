@@ -14,7 +14,7 @@ or an amount, and an optional label.
 - Reserved to the roles that have **Sales › Orders › Actions › Create › Commercial discount**, checked on the
   server. A maximum percentage can be set.
 
-Settings: **Stores › Configuration › Maxcode › Commercial Discount**.
+Settings: **Stores › Configuration › Maxcode by eBusiness360.fr › Commercial Discount**.
 
 ## Français
 
