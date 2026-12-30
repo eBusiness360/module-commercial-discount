@@ -36,7 +36,7 @@ désactivé (« Activer » à Non) ; sur un site où une version précédente to
 ## Installation
 
 ```
-composer require maxcode/module-commercial-discount
+composer require "maxcode/module-commercial-discount:*"
 bin/magento module:enable Maxcode_CommercialDiscount
 bin/magento setup:upgrade
 ```
